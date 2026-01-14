@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo Creaciones Maura</title>
+
+
+<style>
+body {
+  font-family: Arial;
+  padding: 20px;
+  background: #f4a0de;
+}
+
+.producto {
+  background: rgb(247, 230, 230);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #d76cae;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#carrito {
+  margin-top: 30px;
+  background: rgb(229, 56, 137);
+  padding: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛍️ Catálogo Creaciones Maura</h1>
+
+<div class="producto">
+  <h3>Planner Semanal</h3>
+  <p>Precio: $5.000 ARS / 4 USD</p>
+  <button onclick="agregar('Planner semanal', 5000)">Agregar</button>
+</div>
+
+<div class="producto">
+  <h3>Kit Imprimible</h3>
+  <p>Precio: $5.000 ARS / 4 USD</p>
+  <button onclick="agregar('Kit imprimible', 5000)">Agregar</button>
+</div>
+
+<div class="producto">
+  <h3>Kit Escolar</h3>
+  <p>Precio: $8.000 ARS</p>
+  <button onclick="agregar('Kit Escolar', 8000)">Agregar</button>
+</div>
+
+<div class="producto">
+  <h3>Kit Emprendedor</h3>
+  <p>Precio: $6.500 ARS / 6 USD</p>
+  <button onclick="agregar('Kit Emprendedor', 6500)">Agregar</button>
+</div>
+
+<div class="producto">
+  <h3>Kit Caja Milk</h3>
+  <p>Precio: $4.500 ARS / 4,50 USD</p>
+  <button onclick="agregar('Kit Caja Milk', 4500)">Agregar</button>
+</div>
+
+<div id="carrito">
+  <h2>🛒 Carrito</h2>
+  <ul id="lista"></ul>
+  <h3>Total: $<span id="total">0</span></h3>
+  <button onclick="finalizarCompra()">Finalizar compra</button>
+</div>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function agregar(nombre, precio) {
+  carrito.push({ nombre, precio });
+  total += precio;
+  actualizar();
+}
+
+function actualizar() {
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+  carrito.forEach(p => {
+    const li = document.createElement("li");
+    li.textContent = `${p.nombre} - $${p.precio}`;
+    lista.appendChild(li);
+  });
+  document.getElementById("total").textContent = total;
+}
+
+function finalizarCompra() {
+  if (carrito.length === 0) {
+    alert("El carrito está vacío");
+    return;
+  }
+
+  let mensaje = "Hola! Quiero hacer este pedido:\n\n";
+
+  carrito.forEach(p => {
+    mensaje += "- " + p.nombre + " $ " + p.precio + "\n";
+  });
+
+  mensaje += "\nTotal: $ " + total;
+
+  const telefono = "5493751362773";
+  const url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
+
+  window.open(url, "_blank");
+}
+
+
+</script>
+
+</body>
+</html> 
