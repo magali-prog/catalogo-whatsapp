@@ -2,125 +2,413 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Catálogo Creaciones Maura</title>
-
-
+<title>Creaciones Maura</title>
 <style>
 body {
-  font-family: Arial;
-  padding: 20px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
   background: #f4a0de;
 }
 
-.producto {
-  background: rgb(247, 230, 230);
+/* MENÚ LATERAL */
+.menu {
+  width: 260px;
+  background: #d76cae;
+  color: white;
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: width 0.3s;
+}
+
+.menu.small {
+  width: 180px;
+}
+
+.menu h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.menu a, .submenu-btn {
+  display: block;
+  color: white;
+  text-decoration: none;
+  background: #ffffff33;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.menu a:hover, .submenu-btn:hover {
+  background: #ffffff55;
+}
+
+/* SUBMENÚ */
+.submenu {
+  display: none;
+  padding-left: 15px;
+}
+
+.submenu a {
+  background: #ffffff22;
+  margin-top: 5px;
+}
+
+/* CONTENIDO */
+.contenido {
+  margin-left: 280px;
+  padding: 40px;
+  flex-grow: 1;
+  transition: margin-left 0.3s;
+}
+
+.menu.small + .contenido {
+  margin-left: 200px;
+}
+
+/* SECCIONES */
+.seccion {
+  display: none;
+}
+
+.seccion.active {
+  display: block;
+  background: rgb(247,230,230);
   padding: 15px;
   border-radius: 10px;
   margin-bottom: 15px;
 }
 
-button {
-  background: #d76cae;
-  color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-#carrito {
-  margin-top: 30px;
-  background: rgb(229, 56, 137);
+/* PRODUCTOS */
+.producto {
+  background: rgb(255, 255, 255);
   padding: 15px;
   border-radius: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+}
+
+.producto button {
+  margin-top: 10px;
+  padding: 8px;
+  width: 100%;
+  border: none;
+  background: #d76cae;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.producto button:hover {
+  background: #c158a0;
+}
+
+/* DETALLE DESPLEGABLE */
+.detalle {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  background: #ffe4f0;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* CARRITO */
+#carrito {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 300px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.95);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  color: #333;
+  z-index: 1000;
+}
+
+#carrito h2 {
+  margin-top: 0;
+  color: #d76cae;
+}
+
+#lista {
+  padding-left: 0;
+  list-style: none;
+  margin: 0;
+}
+
+#lista li {
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#lista li button {
+  padding: 2px 6px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#total {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#carrito .finalizar {
+  background: #25D366;
+  color: white;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  border: none;
+  transition: background 0.3s;
+}
+
+#carrito .finalizar:hover {
+  background: #1ebe5d;
 }
 </style>
 </head>
-
 <body>
 
-<h1>🛍️ Catálogo Creaciones Maura</h1>
+<aside class="menu">
+  <h2>Creaciones Maura</h2>
+  <a onclick="mostrarSeccion('bienvenida')">🏠 Bienvenida</a>
 
-<div class="producto">
-  <h3>Planner Semanal</h3>
-  <p>Precio: $5.000 ARS / 4 USD</p>
-  <button onclick="agregar('Planner semanal', 5000)">Agregar</button>
-</div>
+  <div class="submenu-btn" onclick="toggleSubmenu()">📦 Productos ▾</div>
+  <div id="submenu" class="submenu">
+    <a onclick="mostrarSeccion('redes')">📲 Redes</a>
+    <a onclick="mostrarSeccion('calendarios')">📅 Calendarios</a>
+    <a onclick="mostrarSeccion('cajas')">🎁 Cajas</a>
+    <a onclick="mostrarSeccion('eventos')">🎉 Eventos</a>
+  </div>
+</aside>
 
-<div class="producto">
-  <h3>Kit Imprimible</h3>
-  <p>Precio: $5.000 ARS / 4 USD</p>
-  <button onclick="agregar('Kit imprimible', 5000)">Agregar</button>
-</div>
+<main class="contenido">
 
-<div class="producto">
-  <h3>Kit Escolar</h3>
-  <p>Precio: $8.000 ARS</p>
-  <button onclick="agregar('Kit Escolar', 8000)">Agregar</button>
-</div>
+  <!-- BIENVENIDA -->
+  <div id="bienvenida" class="seccion active">
+    <h1>¡Bienvenido/a a mi tienda creativa! 🎨✨</h1>
+    <p>
+      Acá encontrarás archivos digitales diseñados especialmente para que puedas crear, imprimir y personalizar tus proyectos de manera fácil y rápida. Desde planners y agendas, hasta kits imprimibles y mucho más, todo listo para usar y con un toque único.
+    </p>
+    <p>
+      Cada producto está hecho pensando en tu comodidad y creatividad: solo descargás, imprimís y empezás a disfrutar de tus proyectos sin complicaciones. Además, siempre estoy sumando novedades y diseños exclusivos para que tengas inspiración fresca cada semana. 💖
+    </p>
+    <p>
+      No pierdas la oportunidad de llevar tus ideas al siguiente nivel y hacer que cada detalle cuente.
+    </p>
+    <p>
+      🌟 Seguime en mis redes para enterarte de lanzamientos, promociones y tips creativos que no comparto en ningún otro lugar.<br>
+      📘 Facebook: <strong>Creaciones Maura</strong><br>
+      📲 WhatsApp: <a href="https://wa.me/5493751362773" target="_blank">+54 9 03751-362773</a>
+    </p>
+  </div>
 
-<div class="producto">
-  <h3>Kit Emprendedor</h3>
-  <p>Precio: $6.500 ARS / 6 USD</p>
-  <button onclick="agregar('Kit Emprendedor', 6500)">Agregar</button>
-</div>
+  <!-- REDES -->
+  <div id="redes" class="seccion">
+    <h1>📲 Redes / Emprendimiento</h1>
+    <div class="producto">
+      <h3>Insta Card</h3>
+      <p>$3.000 ARS / USD 3</p>
+      <button onclick="agregar('Insta Card', 3000)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Kit Emprendedor</h3>
+      <p>$6.500 ARS / USD 6</p>
+      <button onclick="agregar('Kit Emprendedor', 6500)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Bolsa Boutique</h3>
+      <p>$3.000 ARS / USD 3</p>
+      <button onclick="agregar('Bolsa Boutique', 3000)">Agregar al carrito</button>
+    </div>
+  </div>
 
-<div class="producto">
-  <h3>Kit Caja Milk</h3>
-  <p>Precio: $4.500 ARS / 4,50 USD</p>
-  <button onclick="agregar('Kit Caja Milk', 4500)">Agregar</button>
-</div>
+  <!-- CALENDARIOS -->
+  <div id="calendarios" class="seccion">
+    <h1>📅 Calendarios</h1>
+    <div class="producto">
+      <h3>Kit Calendarios</h3>
+      <p>$4.500 ARS / USD 4.50</p>
+      <button onclick="agregar('Kit Calendarios', 4500)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Calendario Hexagonal</h3>
+      <p>$2.500 ARS / USD 2.50</p>
+      <button onclick="agregar('Calendario Hexagonal', 2500)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Calendario Polaroid</h3>
+      <p>$3.000 ARS / USD 3</p>
+      <button onclick="agregar('Calendario Polaroid', 3000)">Agregar al carrito</button>
+    </div>
+  </div>
 
+  <!-- CAJAS -->
+  <div id="cajas" class="seccion">
+    <h1>🎁 Cajas & Packaging</h1>
+    <div class="producto">
+      <h3>Kit Caja Milk (4 modelos)</h3>
+      <p>$4.500 ARS / USD 4.50</p>
+      <button onclick="agregar('Kit Caja Milk (4 modelos)', 4500)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Caja Lonchera (2 tamaños)</h3>
+      <p>$4.000 ARS / USD 4</p>
+      <button onclick="agregar('Caja Lonchera (2 tamaños)', 4000)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Mini cajas (con visor / sin visor)</h3>
+      <p>$3.000 ARS / USD 3</p>
+      <button onclick="agregar('Mini cajas', 3000)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Caja Camiseta</h3>
+      <p>$3.500 ARS / USD 3.50</p>
+      <button onclick="agregar('Caja Camiseta', 3500)">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <!-- EVENTOS -->
+  <div id="eventos" class="seccion">
+    <h1>🎉 Eventos / Cumpleaños</h1>
+    <div class="producto">
+      <h3>Centro de mesa Hexagonal</h3>
+      <p>$2.500 ARS / USD 2.50</p>
+      <button onclick="agregar('Centro de mesa Hexagonal', 2500)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Centro de mesa Pirámide (triangular)</h3>
+      <p>$2.500 ARS / USD 2.50</p>
+      <button onclick="agregar('Centro de mesa Pirámide', 2500)">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+      <h3>Kit Cumpleaños completo</h3>
+      <p>$8.500 ARS / USD 8.50</p>
+      <button onclick="agregar('Kit Cumpleaños completo', 8500)">Agregar al carrito</button>
+      <button onclick="toggleDetalle(this)" style="margin-top:5px;background:#f06292;">Ver detalle</button>
+      <div class="detalle">
+        Incluye: bandejas, banderines, stickers, cajas golosineras, centro de mesa hexagonal, caja para palomitas, ramo golosinero, gorrito y topper.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- CARRITO -->
 <div id="carrito">
   <h2>🛒 Carrito</h2>
   <ul id="lista"></ul>
-  <h3>Total: $<span id="total">0</span></h3>
-  <button onclick="finalizarCompra()">Finalizar compra</button>
+  <span id="total">0</span>
+  <button class="finalizar" onclick="finalizarCompra()">Finalizar compra</button>
 </div>
 
 <script>
 let carrito = [];
 let total = 0;
 
-function agregar(nombre, precio) {
-  carrito.push({ nombre, precio });
-  total += precio;
-  actualizar();
+function toggleSubmenu() {
+  const submenu = document.getElementById('submenu');
+  submenu.style.display = (submenu.style.display === 'block') ? 'none' : 'block';
 }
 
-function actualizar() {
-  const lista = document.getElementById("lista");
-  lista.innerHTML = "";
-  carrito.forEach(p => {
-    const li = document.createElement("li");
+function mostrarSeccion(id) {
+  document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // mostrar carrito solo en secciones de productos
+  document.getElementById('carrito').style.display = (id === 'bienvenida') ? 'none' : 'block';
+
+  // achicar menú lateral
+  const menu = document.querySelector('.menu');
+  if (id === 'bienvenida') {
+    menu.classList.remove('small');
+  } else {
+    menu.classList.add('small');
+  }
+}
+
+function agregar(nombre, precio) {
+  carrito.push({nombre, precio});
+  total += precio;
+  actualizarCarrito();
+}
+
+function eliminar(index) {
+  total -= carrito[index].precio;
+  carrito.splice(index, 1);
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+  carrito.forEach((p, index) => {
+    const li = document.createElement('li');
     li.textContent = `${p.nombre} - $${p.precio}`;
+    const btn = document.createElement('button');
+    btn.textContent = "X";
+    btn.onclick = () => eliminar(index);
+    li.appendChild(btn);
     lista.appendChild(li);
   });
-  document.getElementById("total").textContent = total;
+  document.getElementById('total').textContent = total;
 }
 
 function finalizarCompra() {
-  if (carrito.length === 0) {
+  if(carrito.length === 0){
     alert("El carrito está vacío");
     return;
   }
-
   let mensaje = "Hola! Quiero hacer este pedido:\n\n";
-
-  carrito.forEach(p => {
-    mensaje += "- " + p.nombre + " $ " + p.precio + "\n";
-  });
-
+  carrito.forEach(p => { mensaje += "- " + p.nombre + " $ " + p.precio + "\n"; });
   mensaje += "\nTotal: $ " + total;
-
   const telefono = "5493751362773";
   const url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
-
   window.open(url, "_blank");
 }
 
+// FUNCION PARA DETALLE DESPLEGABLE Y OCULTAR CARRITO
+function toggleDetalle(boton) {
+  const detalle = boton.nextElementSibling;
+  const carritoDiv = document.getElementById('carrito');
 
+  if (detalle.style.display === "none" || detalle.style.display === "") {
+    detalle.style.display = "block";
+    boton.textContent = "Ocultar detalle";
+    carritoDiv.style.display = "none";
+  } else {
+    detalle.style.display = "none";
+    boton.textContent = "Ver detalle";
+    carritoDiv.style.display = "block";
+  }
+}
 </script>
 
 </body>
-</html> 
+</html>
+
+
